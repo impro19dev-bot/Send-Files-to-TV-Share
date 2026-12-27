@@ -11,6 +11,7 @@ ThemeData appLook() {
     secondary: Pigment.clay,
     onSecondary: Pigment.navy,
     onSurface: Pigment.ink,
+    error: Pigment.danger,
   );
 
   return ThemeData(
@@ -30,7 +31,7 @@ ThemeData appLook() {
       color: Pigment.card,
       elevation: 0,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(18),
         side: const BorderSide(color: Pigment.mist),
       ),
     ),
@@ -42,6 +43,43 @@ ThemeData appLook() {
         textStyle: const TextStyle(fontWeight: FontWeight.w700),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       ),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        foregroundColor: Pigment.ink,
+        side: const BorderSide(color: Pigment.mist),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+        textStyle: const TextStyle(fontWeight: FontWeight.w600),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+      ),
+    ),
+    sliderTheme: SliderThemeData(
+      activeTrackColor: Pigment.olive,
+      inactiveTrackColor: Pigment.mist,
+      thumbColor: Pigment.clay,
+      overlayColor: Pigment.olive.withValues(alpha: 0.2),
+    ),
+    switchTheme: SwitchThemeData(
+      thumbColor: WidgetStateProperty.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) return Pigment.navy;
+        return Pigment.mute;
+      }),
+      trackColor: WidgetStateProperty.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) return Pigment.olive;
+        return Pigment.mist;
+      }),
+    ),
+    chipTheme: ChipThemeData(
+      backgroundColor: Pigment.cardElevated,
+      selectedColor: Pigment.olive.withValues(alpha: 0.22),
+      side: const BorderSide(color: Pigment.mist),
+      labelStyle: const TextStyle(color: Pigment.ink, fontSize: 13),
+      secondaryLabelStyle: const TextStyle(
+        color: Pigment.olive,
+        fontWeight: FontWeight.w700,
+        fontSize: 13,
+      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
     ),
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: Pigment.navy,
@@ -63,7 +101,7 @@ ThemeData appLook() {
     ),
     dividerColor: Pigment.mist,
     snackBarTheme: const SnackBarThemeData(
-      backgroundColor: Pigment.card,
+      backgroundColor: Pigment.cardElevated,
       contentTextStyle: TextStyle(color: Pigment.ink),
     ),
     textTheme: Typography.whiteCupertino.apply(

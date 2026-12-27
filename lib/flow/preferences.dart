@@ -4,45 +4,77 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../brand/ink.dart';
 import '../orchard_app.dart';
+import '../state/deck_controller.dart';
 
 class Preferences extends StatelessWidget {
   const Preferences({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final deck = DeckController.instance;
     return Scaffold(
       appBar: AppBar(title: const Text('Settings')),
-      body: ListView(
-        children: [
-          const _Label('This copy'),
-          FutureBuilder<PackageInfo>(
-            future: PackageInfo.fromPlatform(),
-            builder: (context, snapshot) {
-              final info = snapshot.data;
-              final line = info == null
-                  ? 'Reading…'
-                  : '${info.version} · ${info.buildNumber}';
-              return ListTile(
-                title: const Text('Version'),
-                subtitle: Text(line),
-              );
-            },
-          ),
-          const ListTile(
-            title: Text('Send Files to TV: Share'),
-            subtitle: Text(
-              'Send files from this iPhone to a TV browser on the same Wi‑Fi.',
-            ),
-          ),
-          const _Label('Primer'),
-          ListTile(
-            title: const Text('See the primer again'),
-            subtitle: const Text(
-              'Clears the intro flag. Fully quit the app, then open it once more.',
-            ),
-            onTap: () => _confirmPrimerReset(context),
-          ),
-        ],
+      body: ListenableBuilder(
+        listenable: deck,
+        builder: (context, _) {
+          final cfg = deck.config;
+          return ListView(
+            children: [
+              const _Label('About ScreenDeck'),
+              FutureBuilder<PackageInfo>(
+                future: PackageInfo.fromPlatform(),
+                builder: (context, snapshot) {
+                  final info = snapshot.data;
+                  final line = info == null
+                      ? 'Reading…'
+                      : '${info.version} · build ${info.buildNumber}';
+                  return ListTile(
+                    title: const Text('Version'),
+                    subtitle: Text(line),
+                  );
+                },
+              ),
+              const ListTile(
+                title: Text('ScreenDeck: TV Slideshow & Remote'),
+                subtitle: Text(
+                  'Local Wi-Fi photo slideshows, seekable browser media playback with subtitles, and a live phone remote.',
+                ),
+              ),
+              const _Label('Default Session Security'),
+              SwitchListTile(
+                title: const Text('PIN lock by default'),
+                subtitle: Text(
+                  cfg.pinEnabled
+                      ? 'TV viewers must enter PIN ${cfg.pinCode}'
+                      : 'Anyone on your Wi-Fi with the link can view',
+                ),
+                value: cfg.pinEnabled,
+                onChanged: (v) => deck.updateConfig(cfg.copyWith(pinEnabled: v)),
+              ),
+              ListTile(
+                title: const Text('Generate new 4-digit PIN'),
+                subtitle: Text('Current PIN: ${cfg.pinCode}'),
+                trailing: const Icon(Icons.refresh_rounded),
+                onTap: () {
+                  deck.regeneratePin();
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text('New PIN: ${deck.config.pinCode}'),
+                    ),
+                  );
+                },
+              ),
+              const _Label('Intro'),
+              ListTile(
+                title: const Text('Replay welcome intro'),
+                subtitle: const Text(
+                  'Show the three ScreenDeck intro slides the next time the app launches.',
+                ),
+                onTap: () => _confirmPrimerReset(context),
+              ),
+            ],
+          );
+        },
       ),
     );
   }
@@ -52,14 +84,15 @@ Future<void> _confirmPrimerReset(BuildContext context) async {
   final yes = await showDialog<bool>(
     context: context,
     builder: (ctx) => AlertDialog(
-      title: const Text('Replay the primer?'),
+      backgroundColor: Pigment.card,
+      title: const Text('Replay welcome intro?'),
       content: const Text(
-        'The next cold start will show the three intro pages. You can still skip them.',
+        'The next cold start will show the three ScreenDeck intro pages.',
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx, false),
-          child: const Text('Keep'),
+          child: const Text('Cancel'),
         ),
         FilledButton(
           onPressed: () => Navigator.pop(ctx, true),
@@ -74,7 +107,7 @@ Future<void> _confirmPrimerReset(BuildContext context) async {
   if (!context.mounted) return;
   ScaffoldMessenger.of(context).showSnackBar(
     const SnackBar(
-      content: Text('Primer cleared. Quit the app fully, then reopen it.'),
+      content: Text('Intro reset. Quit and reopen the app to view it.'),
     ),
   );
 }

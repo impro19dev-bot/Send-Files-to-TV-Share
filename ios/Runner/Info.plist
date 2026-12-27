@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Send Files to TV: Share</string>
+	<string>ScreenDeck</string>
 	<key>GADApplicationIdentifier</key>
 	<string>ca-app-pub-3940256099942544~1458002511</string>
 	<!-- Delay AdMob measurement until after UMP GDPR consent is gathered. -->
@@ -23,7 +23,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>sendfilestvshare</string>
+	<string>screendeck</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>CFBundlePackageType</key>
@@ -41,9 +41,9 @@
 		<string>$(DART_DEBUG_BONJOUR_SERVICE)</string>
 	</array>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Send Files to TV: Share uses the local network to offer files you pick to a browser on the same Wi‑Fi, and during development to reach the Flutter debugger. Sharing stays on only while you leave it open.</string>
+	<string>ScreenDeck uses your local Wi‑Fi network to stream photo slideshows, videos, and music to a TV browser and synchronize live remote controls. Sessions stay active only while running.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Send Files to TV: Share reads photos and videos only when you choose them to send. Nothing is uploaded to a developer server.</string>
+	<string>ScreenDeck accesses photos and videos only when you add them to a TV slideshow or playback queue. Nothing is uploaded to external servers.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

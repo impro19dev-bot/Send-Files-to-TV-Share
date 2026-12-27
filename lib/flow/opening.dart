@@ -56,21 +56,21 @@ class _OpeningState extends State<Opening> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Crest(size: 120),
+            Crest(size: 112),
             SizedBox(height: 22),
             Text(
-              'Send Files to TV: Share',
+              'ScreenDeck',
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: Pigment.ink,
-                fontSize: 26,
-                fontWeight: FontWeight.w700,
-                letterSpacing: -0.3,
+                fontSize: 28,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.4,
               ),
             ),
             SizedBox(height: 8),
             Text(
-              'From your iPhone to the TV',
+              'TV Slideshow & Live Media Remote',
               style: TextStyle(color: Pigment.mute, fontSize: 15),
             ),
           ],

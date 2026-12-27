@@ -21,28 +21,29 @@ class _PrimerState extends State<Primer> {
 
   static const _slides = <_Slide>[
     _Slide(
-      kicker: 'Send',
-      title: 'Files to the TV browser',
+      kicker: 'Slideshow Studio',
+      title: 'Turn any TV into a photo frame',
       body:
-          'Send Files to TV: Share keeps the files you pick on this iPhone and '
-          'offers them to a browser on the same Wi‑Fi. Your television opens a '
-          'web page. It does not need a matching app.',
+          'Pick photos from your iPhone, choose a slide timer and transition '
+          '(Fade, Ken Burns zoom, or Slide), and display them fullscreen in your '
+          'TV browser over local Wi-Fi — no TV app needed.',
       sketch: true,
     ),
     _Slide(
-      kicker: 'Plan',
-      title: 'Check the transfer first',
+      kicker: 'Live Remote',
+      title: 'Control TV playback from your phone',
       body:
-          'Use the network planner, TV compatibility notes, format checker, and '
-          'transfer-time estimate before you move a large file. Those screens '
-          'illustrate typical cases. They do not measure your router.',
+          'Stream videos with seekable playback and .srt subtitles, or queue '
+          'music tracks. Play, pause, skip, scrub timelines, and adjust volume '
+          'in real time straight from the Remote tab.',
     ),
     _Slide(
-      kicker: 'Watch',
-      title: 'AirPlay, Cast, and cables',
+      kicker: 'Playlists & Privacy',
+      title: 'Save decks & lock with a PIN',
       body:
-          'Guides cover screen mirroring, in-app playback, media servers, and a '
-          'wired HDMI fallback. Follow the path that matches your television.',
+          'Save your favorite slideshow playlists for reuse, add an optional '
+          '4-digit PIN before the TV viewer unlocks, and set an automatic '
+          'session timer so streaming stops when you are done.',
     ),
   ];
 
@@ -84,9 +85,9 @@ class _PrimerState extends State<Primer> {
               Text(
                 slide.kicker.toUpperCase(),
                 style: const TextStyle(
-                  color: Pigment.clay,
+                  color: Pigment.olive,
                   letterSpacing: 1.4,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w800,
                   fontSize: 12,
                 ),
               ),
@@ -94,9 +95,9 @@ class _PrimerState extends State<Primer> {
               Text(
                 slide.title,
                 style: const TextStyle(
-                  fontSize: 30,
+                  fontSize: 29,
                   height: 1.15,
-                  fontWeight: FontWeight.w600,
+                  fontWeight: FontWeight.w700,
                   color: Pigment.ink,
                 ),
               ),
@@ -116,8 +117,8 @@ class _PrimerState extends State<Primer> {
                           item.body,
                           style: const TextStyle(
                             color: Pigment.mute,
-                            fontSize: 17,
-                            height: 1.45,
+                            fontSize: 16.5,
+                            height: 1.5,
                           ),
                         ),
                       ],
@@ -127,7 +128,7 @@ class _PrimerState extends State<Primer> {
               ),
               Row(
                 children: [
-                  TextButton(onPressed: _finish, child: const Text('Later')),
+                  TextButton(onPressed: _finish, child: const Text('Skip')),
                   const Spacer(),
                   ...List.generate(_slides.length, (i) {
                     final on = i == _page;
@@ -144,7 +145,9 @@ class _PrimerState extends State<Primer> {
                   const Spacer(),
                   FilledButton(
                     onPressed: _advance,
-                    child: Text(_page == _slides.length - 1 ? 'Enter' : 'Next'),
+                    child: Text(
+                      _page == _slides.length - 1 ? 'Get Started' : 'Next',
+                    ),
                   ),
                 ],
               ),

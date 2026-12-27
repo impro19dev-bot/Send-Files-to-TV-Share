@@ -9,7 +9,7 @@ import 'flow/opening.dart';
 import 'flow/primer.dart';
 import 'util/global.dart';
 
-const primerDoneKey = 'orchard_primer_done';
+const primerDoneKey = 'screendeck_primer_done_v2';
 
 void launchOrchard(SharedPreferences prefs) {
   runApp(OrchardApp(prefs: prefs));
@@ -23,7 +23,7 @@ class OrchardApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Send Files to TV: Share',
+      title: 'ScreenDeck: TV Slideshow',
       debugShowCheckedModeBanner: false,
       theme: appLook(),
       home: Opening(

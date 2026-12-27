@@ -1,5 +1,5 @@
 name: orchard_beam
-description: "Send Files to TV: Share — send files from an iPhone to a TV browser on the same Wi-Fi."
+description: "ScreenDeck: TV Slideshow & Live Media Remote — stream photo slideshows, seekable video with subtitles, and music to any TV browser over local Wi-Fi."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.3+1
+version: 1.1.0+1
 
 environment:
   sdk: ^3.11.0
@@ -76,4 +76,4 @@ flutter_launcher_icons:
   ios: true
   image_path: assets/icons/app_icon.png
   remove_alpha_ios: true
-  background_color_ios: "#0C1733"
+  background_color_ios: "#0A0C1D"
